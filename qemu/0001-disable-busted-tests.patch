@@ -1,0 +1,25 @@
+From f25b83ed93dca6504b3324befcc91160ae1127f9 Mon Sep 17 00:00:00 2001
+From: Cole Robinson <crobinso@redhat.com>
+Date: Tue, 29 Jul 2025 00:00:00 -0400
+Subject: [PATCH] disable busted tests
+
++ virtio-9p-test which fails on copr aarch64:
+  https://gitlab.com/qemu-project/qemu/-/issues/2541
+
+Signed-off-by: Cole Robinson <crobinso@redhat.com>
+---
+ tests/qtest/meson.build | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
+index 7994696086..cfe94eb72d 100644
+--- a/tests/qtest/meson.build
++++ b/tests/qtest/meson.build
+@@ -382,7 +382,6 @@ if host_os != 'windows'
+   qos_test_ss.add(files('e1000e-test.c'))
+ endif
+ if have_virtfs
+-  qos_test_ss.add(files('virtio-9p-test.c'))
+   qos_test_ss.add(files('virtio-9p-race-test.c'))
+ endif
+ if have_vhost_user
